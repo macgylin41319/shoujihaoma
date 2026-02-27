@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手机号码能量测算 | 八星磁场</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* 核心色板 - 新中式科技风 */
+            --bg-gradient-start: #1a1f3c;
+            --bg-gradient-end: #0f172a;
+            --primary: #8b5cf6;
+            --primary-light: #a78bfa;
+            --primary-dark: #7c3aed;
+            --accent: #f59e0b;
+            
+            /* 吉凶色 */
+            --lucky: #10b981;
+            --unlucky: #ef4444;
+            --neutral: #9ca3af;
+
+            /* 五行色 (用于磁场颜色区分) */
+            --w-wood: #22c55e;
+            --w-fire: #ef4444;
+            --w-earth: #d97706;
+            --w-metal: #f59e0b;
+            --w-water: #3b82f6;
+
+            /* 玻璃态参数 */
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            --blur: 12px;
+            
+            /* 文本色 */
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Nunito', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        h2 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 5px 12px;
+            border-radius: 99px;
+            background: rgba(139, 92, 246, 0.2);
+            color: var(--primary-light);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            font-family: sans-serif;
+            font-weight: normal;
+        }
+
+        /* 玻璃卡片 */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--blur));
+            -webkit-backdrop-filter: blur(var(--blur));
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        /* 输入控件 */
+        .input-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            color: #fff;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+        }
+
+        button {
+            padding: 14px 35px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+            min-width: 120px;
+        }
+
+        button:hover {
+            filter: brightness(1.2);
+            transform: translateY(-2px);
+        }
+
+        /* 结果区域 */
+        .result-area {
+            display: none;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 详情小卡 */
+        .detail-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+        }
+
+        .detail-header {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 20px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .detail-header::before {
+            content: '';
+            width: 4px;
+            height: 16px;
+            background: var(--accent);
+            margin-right: 5px;
+            border-radius: 2px;
+        }
+
+        .detail-body {
+            padding: 20px;
+            font-size: 0.95rem;
+            color: #ddd;
+        }
+
+        /* 磁场网格 */
+        .mag-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .mag-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 10px 5px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 3px solid transparent; /* JS动态设置颜色 */
+            transition: transform 0.2s;
+        }
+
+        .mag-item:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .mag-nums {
+            font-family: 'Nunito', monospace;
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .mag-name {
+            font-size: 0.8rem;
+            font-weight: bold;
+            opacity: 0.9;
+        }
+
+        .text-ji { color: var(--lucky); text-shadow: 0 0 10px rgba(16, 185, 129, 0.3); }
+        .text-xiong { color: var(--unlucky); text-shadow: 0 0 10px rgba(239, 68, 68, 0.3); }
+
+        @media (max-width: 600px) {
+            .input-group { flex-direction: column; }
+            button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <section class="glass-card">
+        <h2>📱 手机号码能量 <span class="badge">八星数字磁场</span></h2>
+
+        <form class="input-group" onsubmit="analyzePhone(); return false;">
+            <input type="text" id="phoneNumber" placeholder="请输入数字或字母 (A-Z)" inputmode="text" aria-label="手机号码" required>
+            <button type="submit">磁场共振</button>
+        </form>
+
+        <div id="phoneResult" class="result-area">
+            <div class="detail-card">
+                <div class="detail-header">
+                    先天磁场 (根基) · 河图阵列显示
+                    <span style="font-size:0.75rem; font-weight:normal; margin-left:auto; opacity:0.8; background:rgba(255,255,255,0.1); padding:2px 8px; border-radius:4px;">
+                        💡 身份证/生辰八字 (基础能量)
+                    </span>
+                </div>
+                <div class="detail-body">
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:10px; font-style:italic;">
+                        "先天磁场代表您与生俱来的能量底色，是命运的根基，决定了原本的性格特质和健康基础。"
+                    </div>
+                    <div id="hetuGrid" class="mag-grid"></div>
+                    <div id="hetuDetail" style="margin-top:15px; padding-top:15px; border-top:1px dashed rgba(255,255,255,0.1); font-size:0.9rem; color:#ddd; line-height:1.6;"></div>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-header">
+                    后天磁场 (现象) · 洛书阵列显示
+                    <span style="font-size:0.75rem; font-weight:normal; margin-left:auto; opacity:0.8; background:rgba(255,255,255,0.1); padding:2px 8px; border-radius:4px;">
+                        💡 手机号/车牌 (显化运势)
+                    </span>
+                </div>
+                <div class="detail-body">
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:10px; font-style:italic;">
+                        "后天磁场代表外在环境和工具对您的影响，是运势的显化，直接影响当前的财运、事业和人际关系。"
+                    </div>
+                    <div id="loshuGrid" class="mag-grid"></div>
+                    <div id="loshuDetail" style="margin-top:15px; padding-top:15px; border-top:1px dashed rgba(255,255,255,0.1); font-size:0.9rem; color:#ddd; line-height:1.6;"></div>
+                </div>
+            </div>
+
+            <div style="margin-top:25px; text-align:center; padding:20px; background:rgba(255,255,255,0.03); border-radius:12px;">
+                <div id="phoneShuli" style="font-size:1.1rem; margin-bottom:8px; font-weight:bold; color:#fff;"></div>
+                <div id="phoneShuliDesc" style="font-size:0.9rem; color: #ddd; margin-bottom:8px; display:none; padding:10px; background:rgba(0,0,0,0.2); border-radius:8px;"></div>
+                <div id="phoneZeroFive" style="color:var(--text-muted); font-size:0.9rem;"></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    // --- 数据常量定义 ---
+
+    // 81数理吉凶 (简化版用于手机号总和分析)
+    const SHULI_81 = {
+        1: { n: "繁荣发达", j: "吉", d: "繁荣发达，信用得固，万人仰望，可获成功。" },
+        2: { n: "一身孤节", j: "凶", d: "一身孤节，属末不保，愁苦怨叹，心劳神伤。" },
+        3: { n: "名利双收", j: "吉", d: "名利双收，有贵人助，天赐吉祥，百事顺遂。" },
+        4: { n: "坎坷前途", j: "凶", d: "坎坷前途，苦难折磨，非有毅力，难望成功。" },
+        5: { n: "福禄长寿", j: "大吉", d: "阴阳和合，精神愉快，荣誉达利，一门兴隆。" },
+        6: { n: "安稳余庆", j: "吉", d: "富裕安稳，天降幸运，立志奋发，得成大业。" },
+        7: { n: "刚毅果断", j: "吉", d: "刚毅果断，勇往直前，生意气场，必成大功。" },
+        8: { n: "意志坚强", j: "吉", d: "意志坚强，忍耐克己，贯彻古今，必成大业。" },
+        9: { n: "破舟进海", j: "凶", d: "兴尽凶始，穷乏之数，中途入海，有才无命。" },
+        10: { n: "零暗", j: "凶", d: "万事终局，充满损耗，数理之最凶。" },
+        11: { n: "万象更新", j: "吉", d: "草木逢春，枝叶沾露，稳健着实，必得人望。" },
+        12: { n: "薄弱无力", j: "凶", d: "意志薄弱，难酬志向，家运不宁，孤独无依。" },
+        13: { n: "智谋奇略", j: "吉", d: "天赋吉运，能得人望，善用智慧，必获成功。" },
+        14: { n: "忍得苦难", j: "凶", d: "家破人亡，须思忍耐，可获平稳，凶险之数。" },
+        15: { n: "福寿双全", j: "吉", d: "谦恭做事，外得人和，大事成就，一门兴隆。" },
+        16: { n: "贵人相助", j: "吉", d: "能获众望，成就大业，名利双收，盟主四方。" },
+        17: { n: "刚健", j: "吉", d: "权威刚强，突破万难，如能容忍，必获成功。" },
+        18: { n: "顺利昌隆", j: "吉", d: "权威显达，博得名利，且养柔德，功成名就。" },
+        19: { n: "风云蔽月", j: "凶", d: "风云蔽月，辛苦重来，虽有智谋，万事空虚。" },
+        20: { n: "非业破运", j: "凶", d: "非业破运，灾难重重，进退维谷，万事难成。" },
+        21: { n: "明月光照", j: "吉", d: "光风霁月，万物确立，官运亨通，大博名利。" },
+        22: { n: "秋草逢霜", j: "凶", d: "秋草逢霜，困难疾弱，虽出豪杰，人生多波。" },
+        23: { n: "旭日东升", j: "吉", d: "旭日东升，名显四方，渐次进展，终成大业。" },
+        24: { n: "家门余庆", j: "吉", d: "家门余庆，金钱丰盈，白手起家，财源广进。" },
+        25: { n: "资性英敏", j: "吉", d: "资性英敏，才能奇特，克服傲慢，尚可成功。" },
+        26: { n: "变怪", j: "凶", d: "变怪之谜，英雄豪杰，波澜万丈，而奏大功。" },
+        27: { n: "增长", j: "吉", d: "欲望无止，多受诽谤，易犯小人，半吉半凶。" },
+        28: { n: "祸乱别离", j: "凶", d: "祸乱别离，家亲缘薄，离群索居，人生漂浮。" },
+        29: { n: "不平", j: "吉", d: "智谋优秀，财力归集，名闻海内，成就大业。" },
+        30: { n: "非运", j: "凶", d: "沉浮不定，凶吉难分，其运就像，风中之烛。" },
+        31: { n: "智勇得志", j: "吉", d: "此数大吉，名利双收，渐进向上，大业成就。" },
+        32: { n: "宝马金鞍", j: "吉", d: "饶幸多望，贵人得助，财源茂盛，富贵吉祥。" },
+        33: { n: "家门隆昌", j: "吉", d: "不可意气，善用智慧，如能慎始，必可昌隆。" },
+        34: { n: "破家", j: "凶", d: "家破人亡，须思忍耐，可获平稳，凶险之数。" },
+        35: { n: "温和平静", j: "吉", d: "温和平静，优雅发展，保守平安，需防被动。" },
+        36: { n: "波澜", j: "凶", d: "波澜重叠，沉浮万状，侠义薄情，穷困致死。" },
+        37: { n: "猛虎出林", j: "吉", d: "权威显达，热诚忠信，宜着雅量，终身荣富。" },
+        38: { n: "磨难", j: "凶", d: "磨难困苦，病弱短命，孤立无援，难望成功。" },
+        39: { n: "富贵荣华", j: "吉", d: "富贵荣华，博得名利，拂拭云雾，苦尽甘来。" },
+        40: { n: "退安", j: "吉", d: "智谋优秀，财力归集，名闻海内，成就大业。" },
+        41: { n: "天赋吉运", j: "吉", d: "天赋吉运，德望兼备，继续努力，前途无限。" },
+        42: { n: "寒蝉", j: "凶", d: "寒蝉凄切，孤独无依，病弱短命，难望成功。" },
+        43: { n: "散财", j: "凶", d: "散财破产，灾难接连，万事龃龉，凶险之数。" },
+        44: { n: "烦闷", j: "凶", d: "烦闷懊恼，万事龃龉，灾难接连，凶险之数。" },
+        45: { n: "顺风扬帆", j: "吉", d: "顺风扬帆，新生泰和，万事如意，富贵荣华。" },
+        46: { n: "浪里", j: "凶", d: "浪里淘金，多灾多难，辛苦重来，万事空虚。" },
+        47: { n: "点石成金", j: "吉", d: "开花结果，可得大业。祯祥吉庆，天赋幸福。" },
+        48: { n: "古松立鹤", j: "吉", d: "才子佳人，智谋奇略，德量宏大，大业成。" },
+        49: { n: "变怪", j: "凶", d: "吉凶未定，辛劳不断，虽有智谋，难望成功。" },
+        50: { n: "小舟入海", j: "凶", d: "一成一败，吉凶参半，先吉后凶，终难成功。" },
+        51: { n: "盛衰", j: "凶", d: "盛衰浮沉，先吉后凶，一生劳苦，难望成功。" },
+        52: { n: "卓识达眼", j: "吉", d: "先见之明，理想实现，名利双收，大业成就。" },
+        53: { n: "内忧外患", j: "凶", d: "内忧外患，障碍重重，虽有智谋，难望成功。" },
+        54: { n: "多难", j: "凶", d: "多难悲运，难望成功，虽有智谋，万事空虚。" },
+        55: { n: "外美内苦", j: "凶", d: "外美内苦，障碍重重，虽有智谋，难望成功。" },
+        56: { n: "浪里", j: "凶", d: "浪里淘金，多灾多难，辛苦重来，万事空虚。" },
+        57: { n: "寒雪青松", j: "吉", d: "寒雪青松，最大荣运，福寿双全，名利双收。" },
+        58: { n: "晚行遇月", j: "吉", d: "晚行遇月，先苦后甘，大器晚成，必获成功。" },
+        59: { n: "寒蝉", j: "凶", d: "寒蝉凄切，孤独无依，病弱短命，难望成功。" },
+        60: { n: "黑暗无光", j: "凶", d: "黑暗无光，心迷意乱，灾难接连，难望成功。" },
+        61: { n: "名利双收", j: "吉", d: "名利双收，繁荣富贵，心想事成，万事如意。" },
+        62: { n: "衰败", j: "凶", d: "衰败之象，内外不和，志望难达，灾难接连。" },
+        63: { n: "富贵荣华", j: "吉", d: "万物化育，繁荣之象，专心一意，必能成功。" },
+        64: { n: "骨肉分离", j: "凶", d: "骨肉分离，孤独悲愁，难得心安，灾难接连。" },
+        65: { n: "富贵长寿", j: "吉", d: "富贵长寿，公道正大，博得名利，展现大业。" },
+        66: { n: "内外不和", j: "凶", d: "内外不和，多灾多难，进退维谷，难望成功。" },
+        67: { n: "财路亨通", j: "吉", d: "财路亨通，志气坚强，万事如意，时来运转。" },
+        68: { n: "兴家立业", j: "吉", d: "智虑周密，志向坚定，独立经营，兴家立业。" },
+        69: { n: "动摇", j: "凶", d: "动摇不安，常陷穷困，灾难接连，难望成功。" },
+        70: { n: "空虚", j: "凶", d: "空虚寂寞，多灾多难，辛苦重来，万事空虚。" },
+        71: { n: "吉凶参半", j: "吉", d: "吉凶参半，虽有智谋，难望成功，时来运转。" },
+        72: { n: "外强中干", j: "凶", d: "外强中干，虽有作为，难望成功，万事空虚。" },
+        73: { n: "志高力微", j: "凶", d: "志高力微，盛衰浮沉，难望成功，万事空虚。" },
+        74: { n: "沉沦", j: "凶", d: "沉沦逆境，多灾多难，辛苦重来，万事空虚。" },
+        75: { n: "守则可安", j: "吉", d: "守则可安，退而求稳，难望成功，平稳一生。" },
+        76: { n: "倾覆", j: "凶", d: "倾覆离散，家破人亡，灾难接连，凶险之数。" },
+        77: { n: "前途无光", j: "凶", d: "前途无光，多灾多难，辛苦重来，万事空虚。" },
+        78: { n: "晚景", j: "吉", d: "晚景凄凉，虽有作为，难望成功，万事空虚。" },
+        79: { n: "极凶", j: "凶", d: "极凶之数，多灾多难，辛苦重来，万事空虚。" },
+        80: { n: "遁入", j: "凶", d: "遁入空门，多灾多难，辛苦重来，万事空虚。" },
+        81: { n: "万物回春", j: "大吉", d: "万物回春，最大荣运，福寿双全，名利双收。" }
+    };
+
+    // 81数理扩展描述
+    const SHULI_DESC_EXT = {
+        1: "万象更新的繁荣之数，基业深厚，具有强大的领导能力和开创力，必定成功。",
+        11: "稳健着实的挽回家运数，如草木逢春，枝叶繁茂，得人信赖。",
+        13: "智谋奇略的才艺之数，头脑灵活，善于应变，必能博得名利。",
+        15: "福寿双全的立身兴家数，个性温和，受人尊敬，大业可成。",
+        16: "贵人相助的兴家得助数，能获众望，成就大业，名利双收。",
+        21: "明月光照的独立权威数，光风霁月，万物确立，大博名利。",
+        23: "旭日东升的发育旺盛数，伟大的领导运，名显四方。",
+        24: "家门余庆的白手起家数，金钱丰盈，财源广进，晚年更佳。",
+        25: "资性英敏的刚毅数，才能奇特，克服傲慢，尚可成功。",
+        31: "智勇得志的安全性数，名利双收，渐进向上，大业成就。",
+        32: "宝马金鞍的侥幸多望数，贵人得助，财源茂盛，富贵吉祥。",
+        33: "家门隆昌的才德开展数，善用智慧，如能慎始，必可昌隆。",
+        35: "温和平静的优雅发展数，温和忠厚，文艺学术，必能成功。",
+        37: "猛虎出林的权威显达数，热诚忠信，宜着雅量，终身荣富。",
+        39: "富贵荣华的变化无穷数，博得名利，拂拭云雾，苦尽甘来。",
+        41: "天赋吉运的德望兼备数，德望兼备，继续努力，前途无限。",
+        45: "顺风扬帆的新生泰和数，万事如意，富贵荣华，子孙繁荣。",
+        47: "点石成金的开花结果数，可得大业。祯祥吉庆，天赋幸福。",
+        48: "古松立鹤的德智兼备数，才子佳人，智谋奇略，德量宏大。",
+        52: "卓识达眼的先见之明数，先见之明，理想实现，名利双收。",
+        63: "富贵荣华的万物化育数，繁荣之象，专心一意，必能成功。",
+        65: "富贵长寿的公道正大数，富贵长寿，公道正大，展现大业。",
+        67: "财路亨通的志气坚强数，财路亨通，志气坚强，万事如意。",
+        68: "兴家立业的智虑周密数，智虑周密，志向坚定，独立经营。",
+        // 凶数简略描述
+        2: "一身孤节的分离破坏数，属末不保。",
+        4: "坎坷前途的苦难折磨数，非有毅力难成。",
+        9: "破舟进海的穷乏之数，中途入海。",
+        10: "零暗的万事终局数，充满损耗。",
+        12: "薄弱无力的意志薄弱数，家运不宁。",
+        14: "忍得苦难的家破人亡数，凶险之数。"
+    };
+
+    // 八星磁场配置
+    const MAG_STARS = {
+        "天医": { type: "ji", color: "var(--w-earth)", n: ["13", "31", "68", "86", "49", "94", "27", "72"] },
+        "生气": { type: "ji", color: "var(--w-wood)", n: ["14", "41", "67", "76", "39", "93", "28", "82"] },
+        "延年": { type: "ji", color: "var(--w-metal)", n: ["19", "91", "78", "87", "34", "43", "26", "62"] },
+        "伏位": { type: "ping", color: "var(--text-muted)", n: ["11", "22", "33", "44", "55", "66", "77", "88", "99", "00"] },
+        "绝命": { type: "xiong", color: "var(--w-metal)", n: ["12", "21", "69", "96", "48", "84", "37", "73"] },
+        "祸害": { type: "xiong", color: "var(--w-earth)", n: ["17", "71", "89", "98", "46", "64", "23", "32"] },
+        "五鬼": { type: "xiong", color: "var(--w-fire)", n: ["18", "81", "79", "97", "36", "63", "24", "42"] },
+        "六煞": { type: "xiong", color: "var(--w-water)", n: ["16", "61", "47", "74", "38", "83", "29", "92"] }
+    };
+
+    // 磁场详细解释
+    const MAG_INFO = {
+        "天医": {
+            base: "【天福之星·性格健康】本性善良聪明，心胸开阔，但也容易单纯被骗。身体注意血液循环、血压问题。",
+            manifest: "【天福之星·财运事业】主正财，业绩极佳，天赐良机。适合从事金融、医疗等行业，易得贵人提携。"
+        },
+        "生气": {
+            base: "【贵人之星·性格健康】随缘开朗，乐天派，凡事看得开。身体注意肠胃问题。",
+            manifest: "【贵人之星·财运事业】贵人运极强，逢凶化吉。适合服务业、公关，财运虽不如天医，但常有意外之财。"
+        },
+        "延年": {
+            base: "【领袖之星·性格健康】作风强势，责任心强，大男子/大女子主义。身体注意心脏、肩颈、神经系统。",
+            manifest: "【领袖之星·财运事业】工作能力强，独当一面，守财。适合领导岗位、专业技术，财运靠实力打拼。"
+        },
+        "伏位": {
+            base: "【等待之星·性格健康】性格保守，谨慎，缺乏安全感，善于忍耐。身体注意心脏和神经系统。",
+            manifest: "【等待之星·财运事业】求稳不求变，等待时机。适合行政、研究工作，财运平稳，无大起大落。"
+        },
+        "绝命": {
+            base: "【拼搏之星·性格健康】冲动重情义，易大起大落，甚至有些极端。身体注意肝肾、泌尿系统。",
+            manifest: "【拼搏之星·财运事业】敢拼敢闯，适合投资、创业。财运大开大合，需注意理财，防止财来财去。"
+        },
+        "祸害": {
+            base: "【口舌之星·性格健康】能言善道，但也易犯小人，身体虚弱。身体注意呼吸系统、口腔咽喉。",
+            manifest: "【口舌之星·财运事业】以口为业，适合讲师、销售。虽有财运，但易因言语得罪人，需防口舌是非。"
+        },
+        "五鬼": {
+            base: "【智慧之星·性格健康】多变诡诈，鬼点子多，不按常理出牌。身体注意心脏、妇科/男科、突发急症。",
+            manifest: "【智慧之星·财运事业】才华横溢，适合策划、设计、贸易。偏财运强，但变动大，即使有钱也留不住。"
+        },
+        "六煞": {
+            base: "【桃花之星·性格健康】心思细腻敏感，优柔寡断，情感丰富。身体注意肠胃、皮肤、忧郁情绪。",
+            manifest: "【桃花之星·财运事业】异性缘好，适合服务业、美容、娱乐。财运多源于人际关系，但易因情破财。"
+        }
+    };
+
+    // --- 辅助工具函数 ---
+
+    function getSL(n) {
+        let r = n === 0 ? 81 : n % 81;
+        if (r === 0) r = 81;
+        return SHULI_81[r] || { n: "[平]", j: "平", d: "吉凶参半，仅供参考。" };
+    }
+
+    function getHetuColor(n) {
+        // 河图 (先天): 16水, 27火, 38木, 49金, 50土
+        let s = String(n);
+        if ("16".includes(s)) return "var(--w-water)";
+        if ("27".includes(s)) return "var(--w-fire)";
+        if ("38".includes(s)) return "var(--w-wood)";
+        if ("49".includes(s)) return "var(--w-metal)";
+        return "var(--w-earth)";
+    }
+
+    function getLoshuColor(n) {
+        // 洛书 (后天): 1水, 9火, 34木, 67金, 2580土
+        let s = String(n);
+        if ("1".includes(s)) return "var(--w-water)";
+        if ("9".includes(s)) return "var(--w-fire)";
+        if ("34".includes(s)) return "var(--w-wood)";
+        if ("67".includes(s)) return "var(--w-metal)";
+        return "var(--w-earth)";
+    }
+
+    // --- 核心业务逻辑 ---
+
+    function analyzePhone() {
+        let rawInput = document.getElementById('phoneNumber').value.toUpperCase();
+
+        // 字母映射表 (A=1, B=2... Z=26)
+        const alphaMap = {
+            'A': '1', 'B': '2', 'C': '3', 'D': '4', 'E': '5', 'F': '6', 'G': '7', 'H': '8', 'I': '9',
+            'J': '10', 'K': '11', 'L': '12', 'M': '13', 'N': '14', 'O': '15', 'P': '16', 'Q': '17', 'R': '18',
+            'S': '19', 'T': '20', 'U': '21', 'V': '22', 'W': '23', 'X': '24', 'Y': '25', 'Z': '26'
+        };
+
+        // 替换字母为数字
+        let converted = rawInput.replace(/[A-Z]/g, match => alphaMap[match] || match);
+
+        // 过滤非数字字符
+        let p = converted.replace(/\D/g, '');
+
+        if (p.length < 1) return alert("请输入有效数字或字母");
+
+        let hH = "", lH = "";
+        let magStats = {}; // 本地统计对象
+
+        for (let i = 0; i < p.length - 1; i++) {
+            let pair = p.substring(i, i + 2);
+            let found = null;
+            let starName = "";
+
+            for (let key in MAG_STARS) {
+                if (MAG_STARS[key].n.includes(pair)) {
+                    found = MAG_STARS[key];
+                    starName = key;
+                    break;
+                }
+            }
+
+            if (found) {
+                // 统计磁场出现次数
+                if (!magStats[starName]) magStats[starName] = 0;
+                magStats[starName]++;
+
+                // 生成河图 (先天) 格子
+                hH += `<div class="mag-item" style="border-bottom-color:${found.color}">
+                    <div class="mag-nums">
+                        <span style="color:${getHetuColor(pair[0])}">${pair[0]}</span><span style="color:${getHetuColor(pair[1])}">${pair[1]}</span>
+                    </div>
+                    <span class="mag-name" style="color:${found.color}">${starName}</span>
+                   </div>`;
+                
+                // 生成洛书 (后天) 格子
+                lH += `<div class="mag-item" style="border-bottom-color:${found.color}">
+                    <div class="mag-nums">
+                        <span style="color:${getLoshuColor(pair[0])}">${pair[0]}</span><span style="color:${getLoshuColor(pair[1])}">${pair[1]}</span>
+                    </div>
+                    <span class="mag-name" style="color:${found.color}">${starName}</span>
+                   </div>`;
+            }
+        }
+
+        document.getElementById('hetuGrid').innerHTML = hH || '<div style="grid-column:1/-1; text-align:center; padding:20px; color:#999;">无标准显性磁场</div>';
+        document.getElementById('loshuGrid').innerHTML = lH || '<div style="grid-column:1/-1; text-align:center; padding:20px; color:#999;">无标准显性磁场</div>';
+
+        // 生成磁场解读 (分为先天和后天两部分)
+        let baseHtml = "", manifestHtml = "";
+
+        if (Object.keys(magStats).length === 0) {
+            baseHtml = "此号码数字组合较平稳，根基部分未见显著波动。";
+            manifestHtml = "此号码后天运势平稳，未见显著的财运或事业起伏。";
+        } else {
+            let sortedStats = Object.keys(magStats).sort((a, b) => magStats[b] - magStats[a]);
+
+            baseHtml += "<ul style='padding-left:15px; margin:0;'>";
+            manifestHtml += "<ul style='padding-left:15px; margin:0;'>";
+
+            sortedStats.forEach(star => {
+                let info = MAG_INFO[star];
+                if (info) {
+                    baseHtml += `<li style="margin-bottom:5px;">
+            <strong style="color:${MAG_STARS[star].color}">${star}</strong>: ${info.base}
+                    </li>`;
+                    manifestHtml += `<li style="margin-bottom:5px;">
+            <strong style="color:${MAG_STARS[star].color}">${star}</strong>: ${info.manifest}
+                    </li>`;
+                }
+            });
+            baseHtml += "</ul>";
+            manifestHtml += "</ul>";
+        }
+
+        document.getElementById('hetuDetail').innerHTML = baseHtml;
+        document.getElementById('loshuDetail').innerHTML = manifestHtml;
+
+        // 总数理计算 (最后15位)
+        try {
+            let subVal = p.length > 15 ? p.slice(-15) : p;
+            let rem = BigInt(subVal) % 80n;
+            if (rem === 0n) rem = 80n;
+            let r = Number(rem);
+            let sl = getSL(r);
+            document.getElementById('phoneShuli').innerHTML = `总数理 ${r}: ${sl.n} <span class="${sl.j === '吉' || sl.j === '大吉' ? 'text-ji' : 'text-xiong'}">[${sl.j}]</span>`;
+
+            // 显示额外解释
+            let descExt = SHULI_DESC_EXT[r] || sl.d || "暂无详细解说。";
+            let descEl = document.getElementById('phoneShuliDesc');
+            descEl.innerText = "💡 详解：" + descExt;
+            descEl.style.display = 'block';
+        } catch (e) { console.error(e); }
+
+        // 0和5的特殊分析
+        let z = (p.match(/0/g) || []).length;
+        let f = (p.match(/5/g) || []).length;
+        let zhtml = "";
+        if (z > 0 || f > 0) {
+            zhtml += `<div style="margin-bottom:5px;"><strong>⚠️ 特殊标记 (Special Markers):</strong></div>`;
+            if (z > 0) zhtml += `<div style="margin-top:5px; color:#aaa;">0(x${z})[阴]: 隐藏、空、被动、地下、虚无。</div>`;
+            if (f > 0) zhtml += `<div style="margin-top:5px; color:#fff;">5(x${f})[阳]: 显现、强、主动、明显、能量放大。</div>`;
+        } else {
+            zhtml = "号码纯粹：无0无5 (No special markers)";
+        }
+        document.getElementById('phoneZeroFive').innerHTML = zhtml;
+
+        document.getElementById('phoneResult').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
